@@ -25,6 +25,8 @@ import 'package:bluesky_poptart/app/bsky/feed/get_list_feed.dart'
     as _AppBskyFeedGetListFeed;
 import 'package:bluesky_poptart/app/bsky/feed/get_post_thread.dart'
     as _AppBskyFeedGetPostThread;
+import 'package:bluesky_poptart/app/bsky/feed/get_post_versions.dart'
+    as _AppBskyFeedGetPostVersions;
 import 'package:bluesky_poptart/app/bsky/feed/get_posts.dart'
     as _AppBskyFeedGetPosts;
 import 'package:bluesky_poptart/app/bsky/feed/get_quotes.dart'
@@ -86,6 +88,10 @@ final appBskyFeedGetPostThread =
     _AppBskyFeedGetPostThread.appBskyFeedGetPostThread;
 final appBskyFeedGetPostThreadMethodDescriptor =
     _AppBskyFeedGetPostThread.methodDescriptor;
+final appBskyFeedGetPostVersions =
+    _AppBskyFeedGetPostVersions.appBskyFeedGetPostVersions;
+final appBskyFeedGetPostVersionsMethodDescriptor =
+    _AppBskyFeedGetPostVersions.methodDescriptor;
 final appBskyFeedGetPosts = _AppBskyFeedGetPosts.appBskyFeedGetPosts;
 final appBskyFeedGetPostsMethodDescriptor =
     _AppBskyFeedGetPosts.methodDescriptor;
