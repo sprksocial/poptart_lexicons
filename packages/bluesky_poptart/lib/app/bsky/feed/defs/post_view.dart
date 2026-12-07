@@ -33,7 +33,9 @@ abstract class PostView with _$PostView {
     'repostCount',
     'likeCount',
     'quoteCount',
+    'viewCount',
     'indexedAt',
+    'editedAt',
     'viewer',
     'labels',
     'threadgate',
@@ -53,7 +55,13 @@ abstract class PostView with _$PostView {
     int? repostCount,
     int? likeCount,
     int? quoteCount,
+
+    /// Approximate number of times the post has been viewed. Only included in authenticated responses to the post's author when eligible to see the count. Counts less than 100 are omitted.
+    int? viewCount,
     required DateTime indexedAt,
+
+    /// Present if the post has been edited. Timestamp when the version of the post in this view was indexed. indexedAt is unchanged by edits.
+    DateTime? editedAt,
     @ViewerStateConverter() ViewerState? viewer,
     @LabelConverter() List<Label>? labels,
     @ThreadgateViewConverter() ThreadgateView? threadgate,
@@ -84,6 +92,10 @@ extension PostViewExtension on PostView {
   bool get hasNotLikeCount => !hasLikeCount;
   bool get hasQuoteCount => quoteCount != null;
   bool get hasNotQuoteCount => !hasQuoteCount;
+  bool get hasViewCount => viewCount != null;
+  bool get hasNotViewCount => !hasViewCount;
+  bool get hasEditedAt => editedAt != null;
+  bool get hasNotEditedAt => !hasEditedAt;
   bool get hasViewer => viewer != null;
   bool get hasNotViewer => !hasViewer;
   bool get hasThreadgate => threadgate != null;
