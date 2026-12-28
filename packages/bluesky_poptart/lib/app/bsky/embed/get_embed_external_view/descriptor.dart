@@ -5,11 +5,21 @@
 
 import './input.dart';
 import './output.dart';
+import './validation_error.dart';
 import 'package:poptart_xrpc/poptart_xrpc.dart';
 
 // **************************************************************************
 // LexGenerator
 // **************************************************************************
+
+final validationErrorDescriptor = XRPCObjectDescriptor<ValidationError>(
+  nsid: 'app.bsky.embed.getEmbedExternalView',
+  defName: 'validationError',
+  fromJson: (json) =>
+      const ValidationErrorConverter().fromJson(json.cast<String, dynamic>()),
+  toJson: const ValidationErrorConverter().toJson,
+  matches: ValidationError.validate,
+);
 
 final methodDescriptor =
     XRPCMethodDescriptor<

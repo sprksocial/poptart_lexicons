@@ -8,7 +8,9 @@ import 'package:poptart_core/poptart_core.dart';
 import 'package:poptart_core/internals.dart';
 
 import '../external/view.dart';
+import './union_main_output_data.dart';
 import 'package:poptart_lex/com/atproto/repo/strong_ref.dart';
+import './validation_error.dart';
 
 part 'output.freezed.dart';
 part 'output.g.dart';
@@ -22,16 +24,25 @@ abstract class EmbedGetEmbedExternalViewOutput
     with _$EmbedGetEmbedExternalViewOutput {
   static const knownProps = <String>[
     'view',
+    'data',
     'associatedRefs',
     'associatedRecords',
+    'unverifiedAssociatedRefs',
+    'unverifiedAssociatedRecords',
+    'validationErrors',
   ];
 
   @JsonSerializable(includeIfNull: false)
   const factory EmbedGetEmbedExternalViewOutput({
-    /// Hydrated view of the embed. Present only when the resolved records back the requested URL and supply enough information to populate the required `viewExternal` fields. Omitted alongside the rest of the response when no records resolved or validation failed.
+    /// Legacy hydrated view of the embed, returned for Standard.site records only. Present only when validation passed and the records supply enough information to populate the required `viewExternal` fields.
     @EmbedExternalViewConverter() EmbedExternalView? view,
+    @UEmbedGetEmbedExternalViewOutputDataConverter()
+    UEmbedGetEmbedExternalViewOutputData? data,
     @RepoStrongRefConverter() List<RepoStrongRef>? associatedRefs,
     List<Map<String, dynamic>>? associatedRecords,
+    @RepoStrongRefConverter() List<RepoStrongRef>? unverifiedAssociatedRefs,
+    List<Map<String, dynamic>>? unverifiedAssociatedRecords,
+    @ValidationErrorConverter() List<ValidationError>? validationErrors,
 
     Map<String, dynamic>? $unknown,
   }) = _EmbedGetEmbedExternalViewOutput;
@@ -44,6 +55,8 @@ extension EmbedGetEmbedExternalViewOutputExtension
     on EmbedGetEmbedExternalViewOutput {
   bool get hasView => view != null;
   bool get hasNotView => !hasView;
+  bool get hasData => data != null;
+  bool get hasNotData => !hasData;
 }
 
 final class EmbedGetEmbedExternalViewOutputConverter

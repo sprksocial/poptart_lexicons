@@ -11,6 +11,7 @@ import '../../richtext/facet/main.dart';
 import './reply_ref.dart';
 import './union_main_embed.dart';
 import './union_main_labels.dart';
+import './topic.dart';
 
 part 'main.freezed.dart';
 part 'main.g.dart';
@@ -30,6 +31,7 @@ abstract class FeedPostRecord with _$FeedPostRecord {
     'langs',
     'labels',
     'tags',
+    'topic',
     'createdAt',
   ];
 
@@ -45,6 +47,9 @@ abstract class FeedPostRecord with _$FeedPostRecord {
     List<String>? langs,
     @UFeedPostLabelsConverter() UFeedPostLabels? labels,
     List<String>? tags,
+
+    /// The author-selected topic of the post.
+    @TopicConverter() Topic? topic,
 
     /// Client-declared timestamp when this post was originally created.
     required DateTime createdAt,
@@ -68,6 +73,8 @@ extension FeedPostRecordExtension on FeedPostRecord {
   bool get hasNotEmbed => !hasEmbed;
   bool get hasLabels => labels != null;
   bool get hasNotLabels => !hasLabels;
+  bool get hasTopic => topic != null;
+  bool get hasNotTopic => !hasTopic;
 }
 
 final class FeedPostRecordConverter

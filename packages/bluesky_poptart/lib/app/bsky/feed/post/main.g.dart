@@ -56,6 +56,13 @@ _FeedPostRecord _$FeedPostRecordFromJson(
       'tags',
       (v) => (v as List<dynamic>?)?.map((e) => e as String).toList(),
     ),
+    topic: $checkedConvert(
+      'topic',
+      (v) => _$JsonConverterFromJson<Map<String, dynamic>, Topic>(
+        v,
+        const TopicConverter().fromJson,
+      ),
+    ),
     createdAt: $checkedConvert('createdAt', (v) => DateTime.parse(v as String)),
     $unknown: $checkedConvert(
       r'$unknown',
@@ -86,6 +93,10 @@ Map<String, dynamic> _$FeedPostRecordToJson(_FeedPostRecord instance) =>
         const UFeedPostLabelsConverter().toJson,
       ),
       'tags': ?instance.tags,
+      'topic': ?_$JsonConverterToJson<Map<String, dynamic>, Topic>(
+        instance.topic,
+        const TopicConverter().toJson,
+      ),
       'createdAt': instance.createdAt.toIso8601String(),
       r'$unknown': ?instance.$unknown,
     };

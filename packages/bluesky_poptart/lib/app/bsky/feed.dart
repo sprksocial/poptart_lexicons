@@ -25,6 +25,8 @@ import 'package:bluesky_poptart/app/bsky/feed/get_list_feed.dart'
     as _AppBskyFeedGetListFeed;
 import 'package:bluesky_poptart/app/bsky/feed/get_post_thread.dart'
     as _AppBskyFeedGetPostThread;
+import 'package:bluesky_poptart/app/bsky/feed/get_post_versions.dart'
+    as _AppBskyFeedGetPostVersions;
 import 'package:bluesky_poptart/app/bsky/feed/get_posts.dart'
     as _AppBskyFeedGetPosts;
 import 'package:bluesky_poptart/app/bsky/feed/get_quotes.dart'
@@ -39,6 +41,8 @@ import 'package:bluesky_poptart/app/bsky/feed/search_posts.dart'
     as _AppBskyFeedSearchPosts;
 import 'package:bluesky_poptart/app/bsky/feed/search_posts_v_2.dart'
     as _AppBskyFeedSearchPostsV2;
+import 'package:bluesky_poptart/app/bsky/feed/search_topics.dart'
+    as _AppBskyFeedSearchTopics;
 import 'package:bluesky_poptart/app/bsky/feed/send_interactions.dart'
     as _AppBskyFeedSendInteractions;
 
@@ -86,6 +90,10 @@ final appBskyFeedGetPostThread =
     _AppBskyFeedGetPostThread.appBskyFeedGetPostThread;
 final appBskyFeedGetPostThreadMethodDescriptor =
     _AppBskyFeedGetPostThread.methodDescriptor;
+final appBskyFeedGetPostVersions =
+    _AppBskyFeedGetPostVersions.appBskyFeedGetPostVersions;
+final appBskyFeedGetPostVersionsMethodDescriptor =
+    _AppBskyFeedGetPostVersions.methodDescriptor;
 final appBskyFeedGetPosts = _AppBskyFeedGetPosts.appBskyFeedGetPosts;
 final appBskyFeedGetPostsMethodDescriptor =
     _AppBskyFeedGetPosts.methodDescriptor;
@@ -110,6 +118,10 @@ final appBskyFeedSearchPostsV2 =
     _AppBskyFeedSearchPostsV2.appBskyFeedSearchPostsV2;
 final appBskyFeedSearchPostsV2MethodDescriptor =
     _AppBskyFeedSearchPostsV2.methodDescriptor;
+final appBskyFeedSearchTopics =
+    _AppBskyFeedSearchTopics.appBskyFeedSearchTopics;
+final appBskyFeedSearchTopicsMethodDescriptor =
+    _AppBskyFeedSearchTopics.methodDescriptor;
 final appBskyFeedSendInteractions =
     _AppBskyFeedSendInteractions.appBskyFeedSendInteractions;
 final appBskyFeedSendInteractionsMethodDescriptor =
