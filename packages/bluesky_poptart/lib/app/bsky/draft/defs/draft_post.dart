@@ -8,6 +8,7 @@ import 'package:poptart_core/poptart_core.dart';
 import 'package:poptart_core/internals.dart';
 
 import './union_draft_post_labels.dart';
+import '../../feed/post/topic.dart';
 import './draft_embed_image.dart';
 import './draft_embed_gallery.dart';
 import './draft_embed_video.dart';
@@ -27,6 +28,7 @@ abstract class DraftPost with _$DraftPost {
   static const knownProps = <String>[
     'text',
     'labels',
+    'topic',
     'embedImages',
     'embedGallery',
     'embedVideos',
@@ -41,6 +43,9 @@ abstract class DraftPost with _$DraftPost {
     /// The primary post content. It has a higher limit than post contents to allow storing a larger text that can later be refined into smaller posts.
     required String text,
     @UDraftPostLabelsConverter() UDraftPostLabels? labels,
+
+    /// The author-selected topic of the post.
+    @TopicConverter() Topic? topic,
     @DraftEmbedImageConverter() List<DraftEmbedImage>? embedImages,
     @DraftEmbedGalleryConverter() DraftEmbedGallery? embedGallery,
     @DraftEmbedVideoConverter() List<DraftEmbedVideo>? embedVideos,
@@ -62,6 +67,8 @@ abstract class DraftPost with _$DraftPost {
 extension DraftPostExtension on DraftPost {
   bool get hasLabels => labels != null;
   bool get hasNotLabels => !hasLabels;
+  bool get hasTopic => topic != null;
+  bool get hasNotTopic => !hasTopic;
   bool get hasEmbedGallery => embedGallery != null;
   bool get hasNotEmbedGallery => !hasEmbedGallery;
 }

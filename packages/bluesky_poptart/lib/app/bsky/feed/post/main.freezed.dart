@@ -16,7 +16,8 @@ T _$identity<T>(T value) => value;
 mixin _$FeedPostRecord {
 
  String get $type;/// The primary post content. May be an empty string, if there are embeds.
- String get text;@RichtextFacetConverter() List<RichtextFacet>? get facets;@ReplyRefConverter() ReplyRef? get reply;@UFeedPostEmbedConverter() UFeedPostEmbed? get embed; List<String>? get langs;@UFeedPostLabelsConverter() UFeedPostLabels? get labels; List<String>? get tags;/// Client-declared timestamp when this post was originally created.
+ String get text;@RichtextFacetConverter() List<RichtextFacet>? get facets;@ReplyRefConverter() ReplyRef? get reply;@UFeedPostEmbedConverter() UFeedPostEmbed? get embed; List<String>? get langs;@UFeedPostLabelsConverter() UFeedPostLabels? get labels; List<String>? get tags;/// The author-selected topic of the post.
+@TopicConverter() Topic? get topic;/// Client-declared timestamp when this post was originally created.
  DateTime get createdAt; Map<String, dynamic>? get $unknown;
 /// Create a copy of FeedPostRecord
 /// with the given fields replaced by the non-null parameter values.
@@ -30,16 +31,16 @@ $FeedPostRecordCopyWith<FeedPostRecord> get copyWith => _$FeedPostRecordCopyWith
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is FeedPostRecord&&(identical(other.$type, $type) || other.$type == $type)&&(identical(other.text, text) || other.text == text)&&const DeepCollectionEquality().equals(other.facets, facets)&&(identical(other.reply, reply) || other.reply == reply)&&(identical(other.embed, embed) || other.embed == embed)&&const DeepCollectionEquality().equals(other.langs, langs)&&(identical(other.labels, labels) || other.labels == labels)&&const DeepCollectionEquality().equals(other.tags, tags)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt)&&const DeepCollectionEquality().equals(other.$unknown, $unknown));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is FeedPostRecord&&(identical(other.$type, $type) || other.$type == $type)&&(identical(other.text, text) || other.text == text)&&const DeepCollectionEquality().equals(other.facets, facets)&&(identical(other.reply, reply) || other.reply == reply)&&(identical(other.embed, embed) || other.embed == embed)&&const DeepCollectionEquality().equals(other.langs, langs)&&(identical(other.labels, labels) || other.labels == labels)&&const DeepCollectionEquality().equals(other.tags, tags)&&(identical(other.topic, topic) || other.topic == topic)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt)&&const DeepCollectionEquality().equals(other.$unknown, $unknown));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,$type,text,const DeepCollectionEquality().hash(facets),reply,embed,const DeepCollectionEquality().hash(langs),labels,const DeepCollectionEquality().hash(tags),createdAt,const DeepCollectionEquality().hash($unknown));
+int get hashCode => Object.hash(runtimeType,$type,text,const DeepCollectionEquality().hash(facets),reply,embed,const DeepCollectionEquality().hash(langs),labels,const DeepCollectionEquality().hash(tags),topic,createdAt,const DeepCollectionEquality().hash($unknown));
 
 @override
 String toString() {
-  return 'FeedPostRecord(\$type: ${$type}, text: $text, facets: $facets, reply: $reply, embed: $embed, langs: $langs, labels: $labels, tags: $tags, createdAt: $createdAt, \$unknown: ${$unknown})';
+  return 'FeedPostRecord(\$type: ${$type}, text: $text, facets: $facets, reply: $reply, embed: $embed, langs: $langs, labels: $labels, tags: $tags, topic: $topic, createdAt: $createdAt, \$unknown: ${$unknown})';
 }
 
 
@@ -50,11 +51,11 @@ abstract mixin class $FeedPostRecordCopyWith<$Res>  {
   factory $FeedPostRecordCopyWith(FeedPostRecord value, $Res Function(FeedPostRecord) _then) = _$FeedPostRecordCopyWithImpl;
 @useResult
 $Res call({
- String $type, String text,@RichtextFacetConverter() List<RichtextFacet>? facets,@ReplyRefConverter() ReplyRef? reply,@UFeedPostEmbedConverter() UFeedPostEmbed? embed, List<String>? langs,@UFeedPostLabelsConverter() UFeedPostLabels? labels, List<String>? tags, DateTime createdAt, Map<String, dynamic>? $unknown
+ String $type, String text,@RichtextFacetConverter() List<RichtextFacet>? facets,@ReplyRefConverter() ReplyRef? reply,@UFeedPostEmbedConverter() UFeedPostEmbed? embed, List<String>? langs,@UFeedPostLabelsConverter() UFeedPostLabels? labels, List<String>? tags,@TopicConverter() Topic? topic, DateTime createdAt, Map<String, dynamic>? $unknown
 });
 
 
-$ReplyRefCopyWith<$Res>? get reply;$UFeedPostEmbedCopyWith<$Res>? get embed;$UFeedPostLabelsCopyWith<$Res>? get labels;
+$ReplyRefCopyWith<$Res>? get reply;$UFeedPostEmbedCopyWith<$Res>? get embed;$UFeedPostLabelsCopyWith<$Res>? get labels;$TopicCopyWith<$Res>? get topic;
 
 }
 /// @nodoc
@@ -67,7 +68,7 @@ class _$FeedPostRecordCopyWithImpl<$Res>
 
 /// Create a copy of FeedPostRecord
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? $type = null,Object? text = null,Object? facets = freezed,Object? reply = freezed,Object? embed = freezed,Object? langs = freezed,Object? labels = freezed,Object? tags = freezed,Object? createdAt = null,Object? $unknown = freezed,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? $type = null,Object? text = null,Object? facets = freezed,Object? reply = freezed,Object? embed = freezed,Object? langs = freezed,Object? labels = freezed,Object? tags = freezed,Object? topic = freezed,Object? createdAt = null,Object? $unknown = freezed,}) {
   return _then(_self.copyWith(
 $type: null == $type ? _self.$type : $type // ignore: cast_nullable_to_non_nullable
 as String,text: null == text ? _self.text : text // ignore: cast_nullable_to_non_nullable
@@ -77,7 +78,8 @@ as ReplyRef?,embed: freezed == embed ? _self.embed : embed // ignore: cast_nulla
 as UFeedPostEmbed?,langs: freezed == langs ? _self.langs : langs // ignore: cast_nullable_to_non_nullable
 as List<String>?,labels: freezed == labels ? _self.labels : labels // ignore: cast_nullable_to_non_nullable
 as UFeedPostLabels?,tags: freezed == tags ? _self.tags : tags // ignore: cast_nullable_to_non_nullable
-as List<String>?,createdAt: null == createdAt ? _self.createdAt : createdAt // ignore: cast_nullable_to_non_nullable
+as List<String>?,topic: freezed == topic ? _self.topic : topic // ignore: cast_nullable_to_non_nullable
+as Topic?,createdAt: null == createdAt ? _self.createdAt : createdAt // ignore: cast_nullable_to_non_nullable
 as DateTime,$unknown: freezed == $unknown ? _self.$unknown : $unknown // ignore: cast_nullable_to_non_nullable
 as Map<String, dynamic>?,
   ));
@@ -117,6 +119,18 @@ $UFeedPostLabelsCopyWith<$Res>? get labels {
 
   return $UFeedPostLabelsCopyWith<$Res>(_self.labels!, (value) {
     return _then(_self.copyWith(labels: value));
+  });
+}/// Create a copy of FeedPostRecord
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$TopicCopyWith<$Res>? get topic {
+    if (_self.topic == null) {
+    return null;
+  }
+
+  return $TopicCopyWith<$Res>(_self.topic!, (value) {
+    return _then(_self.copyWith(topic: value));
   });
 }
 }
@@ -200,10 +214,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String $type,  String text, @RichtextFacetConverter()  List<RichtextFacet>? facets, @ReplyRefConverter()  ReplyRef? reply, @UFeedPostEmbedConverter()  UFeedPostEmbed? embed,  List<String>? langs, @UFeedPostLabelsConverter()  UFeedPostLabels? labels,  List<String>? tags,  DateTime createdAt,  Map<String, dynamic>? $unknown)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String $type,  String text, @RichtextFacetConverter()  List<RichtextFacet>? facets, @ReplyRefConverter()  ReplyRef? reply, @UFeedPostEmbedConverter()  UFeedPostEmbed? embed,  List<String>? langs, @UFeedPostLabelsConverter()  UFeedPostLabels? labels,  List<String>? tags, @TopicConverter()  Topic? topic,  DateTime createdAt,  Map<String, dynamic>? $unknown)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _FeedPostRecord() when $default != null:
-return $default(_that.$type,_that.text,_that.facets,_that.reply,_that.embed,_that.langs,_that.labels,_that.tags,_that.createdAt,_that.$unknown);case _:
+return $default(_that.$type,_that.text,_that.facets,_that.reply,_that.embed,_that.langs,_that.labels,_that.tags,_that.topic,_that.createdAt,_that.$unknown);case _:
   return orElse();
 
 }
@@ -221,10 +235,10 @@ return $default(_that.$type,_that.text,_that.facets,_that.reply,_that.embed,_tha
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String $type,  String text, @RichtextFacetConverter()  List<RichtextFacet>? facets, @ReplyRefConverter()  ReplyRef? reply, @UFeedPostEmbedConverter()  UFeedPostEmbed? embed,  List<String>? langs, @UFeedPostLabelsConverter()  UFeedPostLabels? labels,  List<String>? tags,  DateTime createdAt,  Map<String, dynamic>? $unknown)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String $type,  String text, @RichtextFacetConverter()  List<RichtextFacet>? facets, @ReplyRefConverter()  ReplyRef? reply, @UFeedPostEmbedConverter()  UFeedPostEmbed? embed,  List<String>? langs, @UFeedPostLabelsConverter()  UFeedPostLabels? labels,  List<String>? tags, @TopicConverter()  Topic? topic,  DateTime createdAt,  Map<String, dynamic>? $unknown)  $default,) {final _that = this;
 switch (_that) {
 case _FeedPostRecord():
-return $default(_that.$type,_that.text,_that.facets,_that.reply,_that.embed,_that.langs,_that.labels,_that.tags,_that.createdAt,_that.$unknown);case _:
+return $default(_that.$type,_that.text,_that.facets,_that.reply,_that.embed,_that.langs,_that.labels,_that.tags,_that.topic,_that.createdAt,_that.$unknown);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -241,10 +255,10 @@ return $default(_that.$type,_that.text,_that.facets,_that.reply,_that.embed,_tha
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String $type,  String text, @RichtextFacetConverter()  List<RichtextFacet>? facets, @ReplyRefConverter()  ReplyRef? reply, @UFeedPostEmbedConverter()  UFeedPostEmbed? embed,  List<String>? langs, @UFeedPostLabelsConverter()  UFeedPostLabels? labels,  List<String>? tags,  DateTime createdAt,  Map<String, dynamic>? $unknown)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String $type,  String text, @RichtextFacetConverter()  List<RichtextFacet>? facets, @ReplyRefConverter()  ReplyRef? reply, @UFeedPostEmbedConverter()  UFeedPostEmbed? embed,  List<String>? langs, @UFeedPostLabelsConverter()  UFeedPostLabels? labels,  List<String>? tags, @TopicConverter()  Topic? topic,  DateTime createdAt,  Map<String, dynamic>? $unknown)?  $default,) {final _that = this;
 switch (_that) {
 case _FeedPostRecord() when $default != null:
-return $default(_that.$type,_that.text,_that.facets,_that.reply,_that.embed,_that.langs,_that.labels,_that.tags,_that.createdAt,_that.$unknown);case _:
+return $default(_that.$type,_that.text,_that.facets,_that.reply,_that.embed,_that.langs,_that.labels,_that.tags,_that.topic,_that.createdAt,_that.$unknown);case _:
   return null;
 
 }
@@ -256,7 +270,7 @@ return $default(_that.$type,_that.text,_that.facets,_that.reply,_that.embed,_tha
 
 @JsonSerializable(includeIfNull: false)
 class _FeedPostRecord implements FeedPostRecord {
-  const _FeedPostRecord({this.$type = 'app.bsky.feed.post', required this.text, @RichtextFacetConverter() final  List<RichtextFacet>? facets, @ReplyRefConverter() this.reply, @UFeedPostEmbedConverter() this.embed, final  List<String>? langs, @UFeedPostLabelsConverter() this.labels, final  List<String>? tags, required this.createdAt, final  Map<String, dynamic>? $unknown}): _facets = facets,_langs = langs,_tags = tags,_$unknown = $unknown;
+  const _FeedPostRecord({this.$type = 'app.bsky.feed.post', required this.text, @RichtextFacetConverter() final  List<RichtextFacet>? facets, @ReplyRefConverter() this.reply, @UFeedPostEmbedConverter() this.embed, final  List<String>? langs, @UFeedPostLabelsConverter() this.labels, final  List<String>? tags, @TopicConverter() this.topic, required this.createdAt, final  Map<String, dynamic>? $unknown}): _facets = facets,_langs = langs,_tags = tags,_$unknown = $unknown;
   factory _FeedPostRecord.fromJson(Map<String, dynamic> json) => _$FeedPostRecordFromJson(json);
 
 @override@JsonKey() final  String $type;
@@ -292,6 +306,8 @@ class _FeedPostRecord implements FeedPostRecord {
   return EqualUnmodifiableListView(value);
 }
 
+/// The author-selected topic of the post.
+@override@TopicConverter() final  Topic? topic;
 /// Client-declared timestamp when this post was originally created.
 @override final  DateTime createdAt;
  final  Map<String, dynamic>? _$unknown;
@@ -317,16 +333,16 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _FeedPostRecord&&(identical(other.$type, $type) || other.$type == $type)&&(identical(other.text, text) || other.text == text)&&const DeepCollectionEquality().equals(other._facets, _facets)&&(identical(other.reply, reply) || other.reply == reply)&&(identical(other.embed, embed) || other.embed == embed)&&const DeepCollectionEquality().equals(other._langs, _langs)&&(identical(other.labels, labels) || other.labels == labels)&&const DeepCollectionEquality().equals(other._tags, _tags)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt)&&const DeepCollectionEquality().equals(other._$unknown, _$unknown));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _FeedPostRecord&&(identical(other.$type, $type) || other.$type == $type)&&(identical(other.text, text) || other.text == text)&&const DeepCollectionEquality().equals(other._facets, _facets)&&(identical(other.reply, reply) || other.reply == reply)&&(identical(other.embed, embed) || other.embed == embed)&&const DeepCollectionEquality().equals(other._langs, _langs)&&(identical(other.labels, labels) || other.labels == labels)&&const DeepCollectionEquality().equals(other._tags, _tags)&&(identical(other.topic, topic) || other.topic == topic)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt)&&const DeepCollectionEquality().equals(other._$unknown, _$unknown));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,$type,text,const DeepCollectionEquality().hash(_facets),reply,embed,const DeepCollectionEquality().hash(_langs),labels,const DeepCollectionEquality().hash(_tags),createdAt,const DeepCollectionEquality().hash(_$unknown));
+int get hashCode => Object.hash(runtimeType,$type,text,const DeepCollectionEquality().hash(_facets),reply,embed,const DeepCollectionEquality().hash(_langs),labels,const DeepCollectionEquality().hash(_tags),topic,createdAt,const DeepCollectionEquality().hash(_$unknown));
 
 @override
 String toString() {
-  return 'FeedPostRecord(\$type: ${$type}, text: $text, facets: $facets, reply: $reply, embed: $embed, langs: $langs, labels: $labels, tags: $tags, createdAt: $createdAt, \$unknown: ${$unknown})';
+  return 'FeedPostRecord(\$type: ${$type}, text: $text, facets: $facets, reply: $reply, embed: $embed, langs: $langs, labels: $labels, tags: $tags, topic: $topic, createdAt: $createdAt, \$unknown: ${$unknown})';
 }
 
 
@@ -337,11 +353,11 @@ abstract mixin class _$FeedPostRecordCopyWith<$Res> implements $FeedPostRecordCo
   factory _$FeedPostRecordCopyWith(_FeedPostRecord value, $Res Function(_FeedPostRecord) _then) = __$FeedPostRecordCopyWithImpl;
 @override @useResult
 $Res call({
- String $type, String text,@RichtextFacetConverter() List<RichtextFacet>? facets,@ReplyRefConverter() ReplyRef? reply,@UFeedPostEmbedConverter() UFeedPostEmbed? embed, List<String>? langs,@UFeedPostLabelsConverter() UFeedPostLabels? labels, List<String>? tags, DateTime createdAt, Map<String, dynamic>? $unknown
+ String $type, String text,@RichtextFacetConverter() List<RichtextFacet>? facets,@ReplyRefConverter() ReplyRef? reply,@UFeedPostEmbedConverter() UFeedPostEmbed? embed, List<String>? langs,@UFeedPostLabelsConverter() UFeedPostLabels? labels, List<String>? tags,@TopicConverter() Topic? topic, DateTime createdAt, Map<String, dynamic>? $unknown
 });
 
 
-@override $ReplyRefCopyWith<$Res>? get reply;@override $UFeedPostEmbedCopyWith<$Res>? get embed;@override $UFeedPostLabelsCopyWith<$Res>? get labels;
+@override $ReplyRefCopyWith<$Res>? get reply;@override $UFeedPostEmbedCopyWith<$Res>? get embed;@override $UFeedPostLabelsCopyWith<$Res>? get labels;@override $TopicCopyWith<$Res>? get topic;
 
 }
 /// @nodoc
@@ -354,7 +370,7 @@ class __$FeedPostRecordCopyWithImpl<$Res>
 
 /// Create a copy of FeedPostRecord
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? $type = null,Object? text = null,Object? facets = freezed,Object? reply = freezed,Object? embed = freezed,Object? langs = freezed,Object? labels = freezed,Object? tags = freezed,Object? createdAt = null,Object? $unknown = freezed,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? $type = null,Object? text = null,Object? facets = freezed,Object? reply = freezed,Object? embed = freezed,Object? langs = freezed,Object? labels = freezed,Object? tags = freezed,Object? topic = freezed,Object? createdAt = null,Object? $unknown = freezed,}) {
   return _then(_FeedPostRecord(
 $type: null == $type ? _self.$type : $type // ignore: cast_nullable_to_non_nullable
 as String,text: null == text ? _self.text : text // ignore: cast_nullable_to_non_nullable
@@ -364,7 +380,8 @@ as ReplyRef?,embed: freezed == embed ? _self.embed : embed // ignore: cast_nulla
 as UFeedPostEmbed?,langs: freezed == langs ? _self._langs : langs // ignore: cast_nullable_to_non_nullable
 as List<String>?,labels: freezed == labels ? _self.labels : labels // ignore: cast_nullable_to_non_nullable
 as UFeedPostLabels?,tags: freezed == tags ? _self._tags : tags // ignore: cast_nullable_to_non_nullable
-as List<String>?,createdAt: null == createdAt ? _self.createdAt : createdAt // ignore: cast_nullable_to_non_nullable
+as List<String>?,topic: freezed == topic ? _self.topic : topic // ignore: cast_nullable_to_non_nullable
+as Topic?,createdAt: null == createdAt ? _self.createdAt : createdAt // ignore: cast_nullable_to_non_nullable
 as DateTime,$unknown: freezed == $unknown ? _self._$unknown : $unknown // ignore: cast_nullable_to_non_nullable
 as Map<String, dynamic>?,
   ));
@@ -405,6 +422,18 @@ $UFeedPostLabelsCopyWith<$Res>? get labels {
 
   return $UFeedPostLabelsCopyWith<$Res>(_self.labels!, (value) {
     return _then(_self.copyWith(labels: value));
+  });
+}/// Create a copy of FeedPostRecord
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$TopicCopyWith<$Res>? get topic {
+    if (_self.topic == null) {
+    return null;
+  }
+
+  return $TopicCopyWith<$Res>(_self.topic!, (value) {
+    return _then(_self.copyWith(topic: value));
   });
 }
 }

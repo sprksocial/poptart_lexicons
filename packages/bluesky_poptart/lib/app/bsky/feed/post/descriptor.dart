@@ -7,6 +7,7 @@ import './entity.dart';
 import './main.dart';
 import './reply_ref.dart';
 import './text_slice.dart';
+import './topic.dart';
 import 'package:poptart_xrpc/poptart_xrpc.dart';
 
 // **************************************************************************
@@ -21,6 +22,15 @@ final feedPostRecordDescriptor = XRPCRecordDescriptor<FeedPostRecord>(
   toJson: const FeedPostRecordConverter().toJson,
   matches: FeedPostRecord.validate,
   key: 'tid',
+);
+
+final topicDescriptor = XRPCObjectDescriptor<Topic>(
+  nsid: 'app.bsky.feed.post',
+  defName: 'topic',
+  fromJson: (json) =>
+      const TopicConverter().fromJson(json.cast<String, dynamic>()),
+  toJson: const TopicConverter().toJson,
+  matches: Topic.validate,
 );
 
 final replyRefDescriptor = XRPCObjectDescriptor<ReplyRef>(

@@ -39,6 +39,14 @@ _EmbedRecordViewRecord _$EmbedRecordViewRecordFromJson(
     repostCount: $checkedConvert('repostCount', (v) => (v as num?)?.toInt()),
     likeCount: $checkedConvert('likeCount', (v) => (v as num?)?.toInt()),
     quoteCount: $checkedConvert('quoteCount', (v) => (v as num?)?.toInt()),
+    opThreadPostIndex: $checkedConvert(
+      'opThreadPostIndex',
+      (v) => (v as num?)?.toInt(),
+    ),
+    opThreadPostCount: $checkedConvert(
+      'opThreadPostCount',
+      (v) => (v as num?)?.toInt(),
+    ),
     embeds: $checkedConvert(
       'embeds',
       (v) => (v as List<dynamic>?)
@@ -50,6 +58,10 @@ _EmbedRecordViewRecord _$EmbedRecordViewRecordFromJson(
           .toList(),
     ),
     indexedAt: $checkedConvert('indexedAt', (v) => DateTime.parse(v as String)),
+    editedAt: $checkedConvert(
+      'editedAt',
+      (v) => v == null ? null : DateTime.parse(v as String),
+    ),
     $unknown: $checkedConvert(
       r'$unknown',
       (v) => (v as Map?)?.map((k, e) => MapEntry(k as String, e)),
@@ -71,9 +83,12 @@ Map<String, dynamic> _$EmbedRecordViewRecordToJson(
   'repostCount': ?instance.repostCount,
   'likeCount': ?instance.likeCount,
   'quoteCount': ?instance.quoteCount,
+  'opThreadPostIndex': ?instance.opThreadPostIndex,
+  'opThreadPostCount': ?instance.opThreadPostCount,
   'embeds': ?instance.embeds
       ?.map(const UEmbedRecordViewRecordEmbedsConverter().toJson)
       .toList(),
   'indexedAt': instance.indexedAt.toIso8601String(),
+  'editedAt': ?instance.editedAt?.toIso8601String(),
   r'$unknown': ?instance.$unknown,
 };

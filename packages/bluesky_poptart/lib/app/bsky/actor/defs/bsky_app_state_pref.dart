@@ -22,6 +22,7 @@ part 'bsky_app_state_pref.g.dart';
 abstract class BskyAppStatePref with _$BskyAppStatePref {
   static const knownProps = <String>[
     'activeProgressGuide',
+    'hidePostViewCounts',
     'isBetaUser',
     'queuedNudges',
     'nuxs',
@@ -31,6 +32,9 @@ abstract class BskyAppStatePref with _$BskyAppStatePref {
   const factory BskyAppStatePref({
     @Default('app.bsky.actor.defs#bskyAppStatePref') String $type,
     @BskyAppProgressGuideConverter() BskyAppProgressGuide? activeProgressGuide,
+
+    /// Hide post view counts in the app. Defaults to false.
+    bool? hidePostViewCounts,
 
     /// Indicates if the user is participating in the beta features program.
     bool? isBetaUser,
@@ -52,6 +56,8 @@ abstract class BskyAppStatePref with _$BskyAppStatePref {
 extension BskyAppStatePrefExtension on BskyAppStatePref {
   bool get hasActiveProgressGuide => activeProgressGuide != null;
   bool get hasNotActiveProgressGuide => !hasActiveProgressGuide;
+  bool get isHidePostViewCounts => hidePostViewCounts ?? false;
+  bool get isNotHidePostViewCounts => !isHidePostViewCounts;
   bool get isIsBetaUser => isBetaUser ?? false;
   bool get isNotIsBetaUser => !isIsBetaUser;
 }
